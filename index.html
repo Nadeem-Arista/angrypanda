@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angry Panda Koi — Homepage Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0A0A0A;
+    --near-black: #111111;
+    --dark-navy: #0D1117;
+    --red: #C0392B;
+    --red-dark: #96281B;
+    --red-light: #E74C3C;
+    --white: #FFFFFF;
+    --off-white: #F7F5F2;
+    --light-gray: #EBEBEB;
+    --mid-gray: #888888;
+    --text-muted: #AAAAAA;
+    --gold: #C9A84C;
+    --font-display: 'Bebas Neue', 'Impact', sans-serif;
+    --font-body: 'DM Sans', -apple-system, sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--white); color: var(--black); overflow-x: hidden; }
+
+  /* ── ANNOUNCEMENT BAR ── */
+  .announce-bar {
+    background: var(--red);
+    color: var(--white);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    position: relative;
+    z-index: 100;
+  }
+  .announce-bar a { color: var(--white); text-decoration: underline; }
+  .announce-bar span { opacity: 0.7; margin: 0 10px; }
+
+  /* ── NAVIGATION ── */
+  nav {
+    background: var(--black);
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-inner {
+    max-width: 1340px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 68px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--white);
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo .panda-icon {
+    width: 32px; height: 32px;
+    background: var(--red);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.07); }
+  .nav-links a.active { color: var(--red-light); }
+  .nav-utils {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-utils button {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 20px;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .nav-utils button:hover { color: var(--white); }
+  .cart-btn {
+    background: var(--red) !important;
+    color: var(--white) !important;
+    border-radius: 6px !important;
+    padding: 8px 16px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark-navy);
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(20,40,80,0.9) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 70%, rgba(192,57,43,0.15) 0%, transparent 60%),
+      linear-gradient(135deg, #0A0F1A 0%, #0D1117 50%, #0A1628 100%);
+  }
+  .hero-koi-silhouette {
+    position: absolute;
+    right: -2%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 58%;
+    opacity: 0.18;
+  }
+  .hero-koi-silhouette svg { width: 100%; height: auto; }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 80px 32px;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(192,57,43,0.15);
+    border: 1px solid rgba(192,57,43,0.35);
+    color: #E8816E;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 30px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before { content: '●'; font-size: 7px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(64px, 8vw, 110px);
+    color: var(--white);
+    line-height: 0.93;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+  .hero-headline .accent { color: var(--red-light); }
+  .hero-headline .line2 { display: block; }
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    line-height: 1.65;
+    margin: 24px 0 40px;
+    font-weight: 300;
+  }
+  .hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: var(--white);
+    padding: 16px 32px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    border: 2px solid var(--red);
+    transition: background 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--white);
+    padding: 16px 32px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    border: 2px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.6); transform: translateY(-1px); }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 42px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .hero-photo-frame {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44%;
+    max-width: 580px;
+    z-index: 2;
+  }
+  .hero-photo-placeholder {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, #1a2a4a 0%, #0d1a2e 50%, #1a1a2e 100%);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-photo-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 60%, rgba(192,57,43,0.08) 0%, transparent 70%),
+      radial-gradient(circle at 30% 80%, rgba(201,168,76,0.06) 0%, transparent 50%);
+  }
+  .koi-placeholder-icon { font-size: 72px; opacity: 0.15; }
+  .hero-photo-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    font-family: var(--font-mono);
+  }
+  .hero-video-badge {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 30px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+  }
+  .play-dot { width: 8px; height: 8px; background: var(--red); border-radius: 50%; }
+
+  /* ── TRUST BADGES ── */
+  .trust-bar {
+    background: var(--black);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .trust-inner {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    divide-x: 1px solid rgba(255,255,255,0.06);
+  }
+  .trust-item {
+    padding: 28px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+  .trust-item:last-child { border-right: none; }
+  .trust-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: rgba(192,57,43,0.12);
+    border: 1px solid rgba(192,57,43,0.25);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .trust-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+  .trust-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    margin-bottom: 48px;
+  }
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--red); display: inline-block; }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--black);
+  }
+  .section-title.light { color: var(--white); }
+  .section-sub {
+    font-size: 16px;
+    color: var(--mid-gray);
+    margin-top: 14px;
+    max-width: 520px;
+    line-height: 1.65;
+  }
+  .section-sub.light { color: rgba(255,255,255,0.5); }
+
+  /* ── AVAILABLE KOI ── */
+  .section-available {
+    padding: 90px 0;
+    background: var(--off-white);
+  }
+  .container { max-width: 1340px; margin: 0 auto; padding: 0 32px; }
+  .section-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+  .view-all-link {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--red);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--red);
+    transition: gap 0.2s;
+  }
+  .view-all-link:hover { gap: 10px; }
+  .koi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .koi-card {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--light-gray);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+    position: relative;
+  }
+  .koi-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+  .koi-card-image {
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, #e8f0f8 0%, #d0e0ee 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .koi-card-image.sold-bg { background: linear-gradient(160deg, #f0f0f0 0%, #e0e0e0 100%); filter: grayscale(0.4); }
+  .koi-card-image.red-bg { background: linear-gradient(160deg, #fde8e5 0%, #f5c8c2 100%); }
+  .koi-card-image.gold-bg { background: linear-gradient(160deg, #fef4e0 0%, #fae5b0 100%); }
+  .koi-card-image.white-bg { background: linear-gradient(160deg, #edf3f8 0%, #dceaf3 100%); }
+  .koi-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 3px;
+  }
+  .badge-new { background: var(--black); color: var(--white); }
+  .badge-sold { background: var(--mid-gray); color: var(--white); }
+  .badge-low { background: var(--gold); color: #3D2A00; }
+  .badge-premium { background: var(--red); color: var(--white); }
+  .wishlist-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+  }
+  .wishlist-btn:hover { background: var(--white); }
+  .koi-card-body { padding: 18px; }
+  .koi-variety {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 4px;
+  }
+  .koi-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .koi-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .koi-spec-tag {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    background: var(--off-white);
+    color: var(--mid-gray);
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--light-gray);
+  }
+  .koi-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--light-gray);
+  }
+  .koi-price {
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--black);
+    letter-spacing: 0.02em;
+  }
+  .koi-price.sold { color: var(--mid-gray); text-decoration: line-through; font-size: 20px; }
+  .add-btn {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .add-btn:hover { background: var(--red); }
+  .add-btn.sold-btn { background: var(--light-gray); color: var(--mid-gray); cursor: default; }
+
+  /* ── VARIETY SECTION ── */
+  .section-variety {
+    padding: 90px 0;
+    background: var(--white);
+  }
+  .variety-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .variety-tile {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s;
+    text-decoration: none;
+  }
+  .variety-tile:hover { transform: scale(1.02); }
+  .variety-tile-bg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px;
+  }
+  .vt-kohaku { background: linear-gradient(135deg, #fde8e5 0%, #f5b8b0 100%); }
+  .vt-sanke { background: linear-gradient(135deg, #e8f0f8 0%, #b0c8e8 100%); }
+  .vt-showa { background: linear-gradient(135deg, #1a1a2e 0%, #2a2a4e 100%); }
+  .vt-tancho { background: linear-gradient(135deg, #f0f5f8 0%, #d5e5f0 100%); }
+  .vt-butterfly { background: linear-gradient(135deg, #fef4e0 0%, #fad890 100%); }
+  .vt-ogon { background: linear-gradient(135deg, #fffbe0 0%, #f5e080 100%); }
+  .vt-utsuri { background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%); }
+  .vt-all { background: linear-gradient(135deg, #0d1117 0%, #1a2a4a 100%); }
+  .variety-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 55%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 18px;
+  }
+  .variety-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+  .variety-count {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.06em;
+    margin-top: 3px;
+    font-family: var(--font-mono);
+  }
+  /* Make Showa and Utsuri + All text stand out on dark bg */
+  .variety-tile-arrow {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 30px; height: 30px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    color: var(--white);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .variety-tile:hover .variety-tile-arrow { opacity: 1; }
+
+  /* ── SIZE SECTION ── */
+  .section-size {
+    padding: 90px 0;
+    background: var(--off-white);
+  }
+  .size-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .size-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 32px 28px;
+    border: 1px solid var(--light-gray);
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+  }
+  .size-card:hover { border-color: var(--red); transform: translateY(-3px); }
+  .size-range {
+    font-family: var(--font-display);
+    font-size: 52px;
+    color: var(--black);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+  .size-unit {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--red);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .size-desc {
+    font-size: 14px;
+    color: var(--mid-gray);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .size-fish-count {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    padding-top: 16px;
+    border-top: 1px solid var(--light-gray);
+  }
+  .size-fish-count strong { color: var(--black); }
+
+  /* ── QUARANTINE SECTION ── */
+  .section-quarantine {
+    padding: 100px 0;
+    background: var(--dark-navy);
+    position: relative;
+    overflow: hidden;
+  }
+  .section-quarantine::before {
+    content: '';
+    position: absolute;
+    right: -100px;
+    top: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(192,57,43,0.08) 0%, transparent 70%);
+  }
+  .quarantine-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .quarantine-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 40px;
+  }
+  .q-step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .q-step-num {
+    font-family: var(--font-display);
+    font-size: 42px;
+    color: rgba(192,57,43,0.3);
+    line-height: 1;
+    min-width: 50px;
+    transition: color 0.3s;
+  }
+  .q-step:hover .q-step-num { color: var(--red-light); }
+  .q-step-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .q-step-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.6; }
+  .quarantine-visual {
+    position: relative;
+  }
+  .q-visual-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+  }
+  .q-big-number {
+    font-family: var(--font-display);
+    font-size: 140px;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .q-days {
+    font-family: var(--font-display);
+    font-size: 90px;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .q-days-label {
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red-light);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .q-divider { width: 40px; height: 2px; background: rgba(255,255,255,0.1); margin: 28px auto; }
+  .q-checklist {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .q-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+  }
+  .q-check-icon {
+    width: 22px; height: 22px; flex-shrink: 0;
+    background: rgba(46,196,98,0.12);
+    border: 1px solid rgba(46,196,98,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    color: #4ADE80;
+  }
+
+  /* ── PACKING / LIVE ARRIVAL ── */
+  .section-packing {
+    padding: 100px 0;
+    background: var(--black);
+  }
+  .packing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .packing-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .pack-step {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+  .pack-step:hover { border-color: rgba(192,57,43,0.4); }
+  .pack-step-icon { font-size: 28px; margin-bottom: 12px; }
+  .pack-step-title { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+  .pack-step-desc { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.55; }
+  .guarantee-box {
+    background: var(--red);
+    border-radius: 8px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .guarantee-box::after {
+    content: '✓';
+    position: absolute;
+    right: -10px;
+    bottom: -20px;
+    font-size: 140px;
+    font-weight: 900;
+    color: rgba(0,0,0,0.12);
+    font-family: var(--font-display);
+  }
+  .guarantee-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 12px;
+  }
+  .guarantee-headline {
+    font-family: var(--font-display);
+    font-size: 38px;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    margin-bottom: 16px;
+  }
+  .guarantee-body { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.65; margin-bottom: 24px; }
+  .guarantee-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.35);
+    padding-bottom: 2px;
+  }
+
+  /* ── NEW ARRIVALS ── */
+  .section-new {
+    padding: 90px 0;
+    background: var(--white);
+  }
+  .new-arrivals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .new-card {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--light-gray);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+    background: var(--white);
+    text-decoration: none;
+  }
+  .new-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .new-card-img {
+    aspect-ratio: 16/10;
+    background: linear-gradient(135deg, #e0eef8 0%, #c0d8f0 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 60px;
+    position: relative;
+  }
+  .new-card-img.nc2 { background: linear-gradient(135deg, #fde8e5 0%, #f8c8c0 100%); }
+  .new-card-img.nc3 { background: linear-gradient(135deg, #fef4e0 0%, #fad890 100%); }
+  .arrival-date {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(0,0,0,0.65);
+    color: rgba(255,255,255,0.8);
+    font-size: 11px;
+    font-family: var(--font-mono);
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+  .new-card-body { padding: 22px; }
+  .new-card-variety { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+  .new-card-name { font-size: 16px; font-weight: 600; color: var(--black); margin-bottom: 8px; }
+  .new-card-desc { font-size: 13px; color: var(--mid-gray); line-height: 1.55; margin-bottom: 16px; }
+  .new-card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--light-gray); }
+  .new-price { font-family: var(--font-display); font-size: 28px; color: var(--black); }
+  .new-size-tag { font-size: 11px; font-family: var(--font-mono); background: var(--off-white); color: var(--mid-gray); padding: 4px 10px; border-radius: 3px; }
+
+  /* ── PRE-ORDER ── */
+  .section-preorder {
+    padding: 90px 0;
+    background: #0A0F1A;
+    position: relative;
+    overflow: hidden;
+  }
+  .preorder-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .preorder-preview {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 32px;
+  }
+  .preorder-fish-row {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .preorder-fish-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .preorder-fish-thumb {
+    width: 48px; height: 48px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .preorder-fish-name { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+  .preorder-fish-eta { font-size: 11px; color: rgba(255,255,255,0.35); font-family: var(--font-mono); }
+  .preorder-fish-status {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+  .status-open { background: rgba(74,222,128,0.12); color: #4ADE80; border: 1px solid rgba(74,222,128,0.2); }
+  .status-limited { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.2); }
+  .status-full { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.3); border: 1px solid rgba(255,255,255,0.08); }
+
+  /* ── REVIEWS ── */
+  .section-reviews {
+    padding: 90px 0;
+    background: var(--off-white);
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .review-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 28px;
+    border: 1px solid var(--light-gray);
+  }
+  .review-stars { color: var(--gold); font-size: 16px; letter-spacing: 2px; margin-bottom: 14px; }
+  .review-text { font-size: 14px; color: var(--black); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 36px; height: 36px;
+    background: var(--light-gray);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--mid-gray);
+    flex-shrink: 0;
+  }
+  .review-name { font-size: 14px; font-weight: 600; color: var(--black); }
+  .review-fish { font-size: 12px; color: var(--red); font-weight: 500; }
+
+  /* ── ABOUT TEASER ── */
+  .section-about {
+    padding: 100px 0;
+    background: var(--white);
+  }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-body {
+    font-size: 18px;
+    color: var(--mid-gray);
+    line-height: 1.75;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+  .about-body strong { color: var(--black); font-weight: 600; }
+  .about-visual {
+    position: relative;
+  }
+  .about-photo-placeholder {
+    background: linear-gradient(135deg, #f0f4f8 0%, #e0eaf2 100%);
+    border-radius: 12px;
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+    border: 1px solid var(--light-gray);
+  }
+  .about-badge {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    background: var(--black);
+    color: var(--white);
+    padding: 20px 24px;
+    border-radius: 8px;
+  }
+  .about-badge-num { font-family: var(--font-display); font-size: 42px; color: var(--red-light); line-height: 1; }
+  .about-badge-label { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; letter-spacing: 0.05em; }
+
+  /* ── FINAL CTA ── */
+  .section-final-cta {
+    padding: 120px 0;
+    background: var(--black);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .section-final-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(192,57,43,0.07) 0%, transparent 70%);
+  }
+  .final-cta-inner { position: relative; z-index: 2; }
+  .final-cta-headline {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 7vw, 90px);
+    color: var(--white);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+  .final-cta-sub { font-size: 17px; color: rgba(255,255,255,0.45); max-width: 520px; margin: 0 auto 40px; line-height: 1.65; font-weight: 300; }
+  .final-cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── EMAIL SIGNUP ── */
+  .section-email {
+    padding: 60px 0;
+    background: var(--red);
+  }
+  .email-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .email-copy h3 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--white);
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+  }
+  .email-copy p { font-size: 15px; color: rgba(255,255,255,0.7); }
+  .email-form {
+    display: flex;
+    gap: 0;
+    flex: 1;
+    max-width: 440px;
+  }
+  .email-form input {
+    flex: 1;
+    padding: 14px 18px;
+    font-size: 14px;
+    border: none;
+    background: rgba(255,255,255,0.15);
+    color: var(--white);
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    font-family: var(--font-body);
+  }
+  .email-form input::placeholder { color: rgba(255,255,255,0.45); }
+  .email-form button {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 14px 22px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-family: var(--font-body);
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .email-form button:hover { background: #222; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--near-black);
+    padding: 72px 0 32px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 56px;
+  }
+  .footer-brand-col {}
+  .footer-brand-logo {
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: var(--white);
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 16px;
+    text-decoration: none;
+  }
+  .footer-brand-logo .panda-sm {
+    width: 28px; height: 28px; background: var(--red); border-radius: 5px;
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+  }
+  .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.35); line-height: 1.6; margin-bottom: 20px; max-width: 220px; }
+  .footer-socials { display: flex; gap: 10px; }
+  .social-btn {
+    width: 34px; height: 34px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .social-btn:hover { background: var(--red); color: var(--white); }
+  .footer-col-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 18px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+  .footer-payments { display: flex; gap: 8px; }
+  .payment-tag {
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    font-family: var(--font-mono);
+  }
+
+  /* ── DESIGN ANNOTATION OVERLAY ── */
+  .design-note {
+    display: none; /* Hidden in final — toggle to show annotations */
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce-bar">
+  🚚 Free Overnight Shipping on Orders Over $299 &nbsp;<span>·</span>&nbsp; Live Arrival Guaranteed &nbsp;<span>·</span>&nbsp; New Koi Drop Weekly — <a href="#">Get Notified →</a>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="panda-icon">🐼</div>
+      ANGRY PANDA KOI
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Shop</a></li>
+      <li><a href="#">By Variety</a></li>
+      <li><a href="#">By Size</a></li>
+      <li><a href="#">Pre-Order</a></li>
+      <li><a href="#">Quarantine</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+    <div class="nav-utils">
+      <button title="Search">🔍</button>
+      <button title="Account">👤</button>
+      <button title="Wishlist">🤍</button>
+      <button class="cart-btn" title="Cart">🛒 Cart (3)</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+      <div>
+        <div class="hero-eyebrow">Live Koi Available Now</div>
+        <h1 class="hero-headline">
+          SEE WHAT<br>
+          <span class="accent">PREMIUM</span><br>
+          <span class="line2">KOI REALLY</span><br>
+          LOOKS LIKE.
+        </h1>
+        <p class="hero-sub">Hand-selected. Properly quarantined. Packed to survive. No shortcuts. No surprises. If it wouldn't go in our pond, it doesn't go in yours.</p>
+        <div class="hero-ctas">
+          <a href="#" class="btn-primary">Shop Available Koi →</a>
+          <a href="#" class="btn-secondary">See New Arrivals</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">14+</div>
+            <div class="hero-stat-label">Day Quarantine</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">500+</div>
+            <div class="hero-stat-label">Fish Shipped</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">99%</div>
+            <div class="hero-stat-label">Live Arrival Rate</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-photo-frame">
+        <div class="hero-photo-placeholder">
+          <div class="koi-placeholder-icon">🐟</div>
+          <div class="hero-photo-label">Hero Koi Photography / Video</div>
+          <div class="hero-video-badge">
+            <div class="play-dot"></div>
+            Watch Swim Video
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BADGES -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-icon">🔬</div>
+      <div>
+        <div class="trust-title">14-Day Quarantine Minimum</div>
+        <div class="trust-desc">Every fish, every time. No exceptions, no shortcuts.</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">📦</div>
+      <div>
+        <div class="trust-title">Stress-Tested Packing</div>
+        <div class="trust-desc">Oxygen, insulation, and experience — built to survive.</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">✈️</div>
+      <div>
+        <div class="trust-title">Live Arrival Guarantee</div>
+        <div class="trust-desc">Arrives alive, or we make it right. Full stop.</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🎯</div>
+      <div>
+        <div class="trust-title">Hand-Selected Fish Only</div>
+        <div class="trust-desc">We only sell what we'd put in our own pond.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AVAILABLE KOI -->
+<section class="section-available">
+  <div class="container">
+    <div class="section-header-row">
+      <div class="section-header">
+        <div class="section-eyebrow">In Stock Right Now</div>
+        <h2 class="section-title">Available Koi</h2>
+        <p class="section-sub">Quarantined, cleared, and ready to ship. Inventory is limited — some go the same day.</p>
+      </div>
+      <a href="#" class="view-all-link">View All Available →</a>
+    </div>
+    <div class="koi-grid">
+
+      <!-- Card 1 -->
+      <div class="koi-card">
+        <div class="koi-card-image red-bg">
+          🐠
+          <div class="koi-badge badge-premium">Premium</div>
+          <button class="wishlist-btn">🤍</button>
+        </div>
+        <div class="koi-card-body">
+          <div class="koi-variety">Kohaku</div>
+          <div class="koi-name">2024 Kohaku — Dainichi Farm — Deep Three-Step Hi</div>
+          <div class="koi-specs">
+            <span class="koi-spec-tag">8.5 in</span>
+            <span class="koi-spec-tag">Female</span>
+            <span class="koi-spec-tag">Grade A</span>
+            <span class="koi-spec-tag">✓ Quarantined</span>
+          </div>
+          <div class="koi-card-footer">
+            <div class="koi-price">$349</div>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="koi-card">
+        <div class="koi-card-image white-bg">
+          🐟
+          <div class="koi-badge badge-new">New</div>
+          <button class="wishlist-btn">🤍</button>
+        </div>
+        <div class="koi-card-body">
+          <div class="koi-variety">Taisho Sanke</div>
+          <div class="koi-name">2024 Sanke — Dense Sumi Development — Strong Pattern</div>
+          <div class="koi-specs">
+            <span class="koi-spec-tag">7 in</span>
+            <span class="koi-spec-tag">Male</span>
+            <span class="koi-spec-tag">Grade A</span>
+            <span class="koi-spec-tag">✓ Quarantined</span>
+          </div>
+          <div class="koi-card-footer">
+            <div class="koi-price">$229</div>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="koi-card">
+        <div class="koi-card-image gold-bg">
+          🐡
+          <div class="koi-badge badge-low">Low Stock</div>
+          <button class="wishlist-btn">🤍</button>
+        </div>
+        <div class="koi-card-body">
+          <div class="koi-variety">Ogon</div>
+          <div class="koi-name">2023 Yamabuki Ogon — Metallic Yellow — Large Specimen</div>
+          <div class="koi-specs">
+            <span class="koi-spec-tag">10.5 in</span>
+            <span class="koi-spec-tag">Female</span>
+            <span class="koi-spec-tag">Grade B</span>
+            <span class="koi-spec-tag">✓ Quarantined</span>
+          </div>
+          <div class="koi-card-footer">
+            <div class="koi-price">$189</div>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 — SOLD -->
+      <div class="koi-card">
+        <div class="koi-card-image sold-bg">
+          🐠
+          <div class="koi-badge badge-sold">Sold</div>
+          <button class="wishlist-btn">🤍</button>
+        </div>
+        <div class="koi-card-body">
+          <div class="koi-variety">Showa Sanshoku</div>
+          <div class="koi-name">2024 Showa — Balanced Sumi, Rich Hi — Show Potential</div>
+          <div class="koi-specs">
+            <span class="koi-spec-tag">9 in</span>
+            <span class="koi-spec-tag">Female</span>
+            <span class="koi-spec-tag">Grade A</span>
+            <span class="koi-spec-tag">✓ Quarantined</span>
+          </div>
+          <div class="koi-card-footer">
+            <div class="koi-price sold">$415</div>
+            <button class="add-btn sold-btn">Sold</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VARIETY TILES -->
+<section class="section-variety">
+  <div class="container">
+    <div class="section-header" style="margin-bottom: 40px;">
+      <div class="section-eyebrow">Browse the Catalogue</div>
+      <h2 class="section-title">Find Your Variety</h2>
+    </div>
+    <div class="variety-grid">
+      <a href="#" class="variety-tile vt-kohaku">
+        <div class="variety-tile-bg">🔴</div>
+        <div class="variety-overlay">
+          <div class="variety-name">KOHAKU</div>
+          <div class="variety-count">12 fish available</div>
+        </div>
+        <div class="variety-tile-arrow">→</div>
+      </a>
+      <a href="#" class="variety-tile vt-sanke">
+        <div class="variety-tile-bg">🔵</div>
+        <div class="variety-overlay">
+          <div class="variety-name">SANKE</div>
+          <div class="variety-count">8 fish available</div>
+        </div>
+        <div class="variety-tile-arrow">→</div>
+      </a>
+      <a href="#" class="variety-tile vt-showa">
+        <div class="variety-tile-bg" style="font-size:60px;opacity:0.4;">🖤</div>
+        <div class="variety-overlay">
+          <div class="variety-name">SHOWA</div>
+          <div class="variety-count">5 fish available</div>
+        </div>
+        <div class="variety-tile-arrow">→</div>
+      </a>
+      <a href="#" class="variety-tile vt-tancho">
+        <div class="variety-tile-bg">⚪</div>
+        <div class="variety-overlay">
+          <div class="variety-name">TANCHO</div>
+          <div class="variety-count">3 fish available</div>
+        </div>
+        <div class="variety-tile-arrow">→</div>
+      </a>
+      <a href="#" class="variety-tile vt-butterfly">
+        <div class="variety-tile-bg">🦋</div>
+        <div class="variety-overlay">
+          <div class="variety-name">BUTTERFLY</div>
+          <div class="variety-count">7 fish available</div>
+        </div>
+        <div class="variety-tile-arrow">→</div>
+      </a>
+      <a href="#" class="variety-tile vt-ogon">
+        <div class="variety-tile-bg" style="opacity:0.7;">⭐</div>
+        <div class="variety-overlay">
+          <div class="variety-name">OGON</div>
+          <div class="variety-count">4 fish available</div>
+        </div>
+        <div class="variety-tile-arrow">→</div>
+      </a>
+      <a href="#" class="variety-tile vt-utsuri">
+        <div class="variety-tile-bg" style="font-size:60px;opacity:0.3;">◆</div>
+        <div class="variety-overlay">
+          <div class="variety-name">UTSURI</div>
+          <div class="variety-count">2 fish available</div>
+        </div>
+        <div class="variety-tile-arrow">→</div>
+      </a>
+      <a href="#" class="variety-tile vt-all">
+        <div class="variety-tile-bg" style="font-size:48px;opacity:0.25;">∞</div>
+        <div class="variety-overlay">
+          <div class="variety-name">ALL VARIETIES</div>
+          <div class="variety-count">View full catalogue →</div>
+        </div>
+        <div class="variety-tile-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SIZE SECTION -->
+<section class="section-size">
+  <div class="container">
+    <div class="section-header" style="margin-bottom: 40px;">
+      <div class="section-eyebrow">Know What You're Getting</div>
+      <h2 class="section-title">Shop by Size</h2>
+    </div>
+    <div class="size-grid">
+      <a href="#" class="size-card">
+        <div class="size-range">4–6</div>
+        <div class="size-unit">Inches</div>
+        <div class="size-desc">Starter koi. Excellent value. Big personality in a smaller body. Great for new ponds or hobbyists building their first collection.</div>
+        <div class="size-fish-count"><strong>14</strong> fish available in this size</div>
+      </a>
+      <a href="#" class="size-card">
+        <div class="size-range">6–8</div>
+        <div class="size-unit">Inches</div>
+        <div class="size-desc">The sweet spot. Easy to handle, easy to see from above, and the patterns are starting to properly develop at this size.</div>
+        <div class="size-fish-count"><strong>21</strong> fish available in this size</div>
+      </a>
+      <a href="#" class="size-card">
+        <div class="size-range">8–10</div>
+        <div class="size-unit">Inches</div>
+        <div class="size-desc">Statement fish. Established size, fully visible markings, and real presence in any pond setup. These get noticed.</div>
+        <div class="size-fish-count"><strong>9</strong> fish available in this size</div>
+      </a>
+      <a href="#" class="size-card" style="border: 2px solid rgba(201,168,76,0.4); background: #fefdf9;">
+        <div class="size-range" style="color: #8B6914;">10+</div>
+        <div class="size-unit" style="color: var(--gold);">Inches — Collector Grade</div>
+        <div class="size-desc">For the serious pond. These are fish that command attention. Large body, developed pattern, premium confirmation.</div>
+        <div class="size-fish-count"><strong>4</strong> fish available in this size</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- QUARANTINE SECTION -->
+<section class="section-quarantine">
+  <div class="container">
+    <div class="quarantine-inner">
+      <div>
+        <div class="section-eyebrow" style="color: #E8816E;">Our Non-Negotiable</div>
+        <h2 class="section-title light">Every Fish.<br>Every Time.<br>No Exceptions.</h2>
+        <p class="section-sub light" style="margin-top: 20px;">We don't sell fish that walked off a truck yesterday. Every koi at Angry Panda goes through a minimum 14-day quarantine before it's ever listed for sale.</p>
+        <div class="quarantine-steps">
+          <div class="q-step">
+            <div class="q-step-num">01</div>
+            <div>
+              <div class="q-step-title">Water Quality Monitoring</div>
+              <div class="q-step-desc">pH, ammonia, nitrite, KH — checked daily. No fish leaves until parameters are consistent and stable.</div>
+            </div>
+          </div>
+          <div class="q-step">
+            <div class="q-step-num">02</div>
+            <div>
+              <div class="q-step-title">Health Observation</div>
+              <div class="q-step-desc">Behavioural observation every day. We're watching how they swim, eat, and interact. Anything off gets flagged.</div>
+            </div>
+          </div>
+          <div class="q-step">
+            <div class="q-step-num">03</div>
+            <div>
+              <div class="q-step-title">Parasite & Pathogen Treatment</div>
+              <div class="q-step-desc">Preventative treatment completed on every fish. Not if they look sick — on all of them. That's the standard.</div>
+            </div>
+          </div>
+          <div class="q-step">
+            <div class="q-step-num">04</div>
+            <div>
+              <div class="q-step-title">Feeding & Appetite Check</div>
+              <div class="q-step-desc">A fish that won't eat is a fish that's not ready to sell. We confirm strong, consistent feeding before listing.</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 40px;">
+          <a href="#" class="btn-primary">See Full Quarantine Process →</a>
+        </div>
+      </div>
+      <div class="quarantine-visual">
+        <div class="q-visual-box">
+          <div class="q-days">14+</div>
+          <div class="q-days-label">Days Minimum Quarantine</div>
+          <div class="q-divider"></div>
+          <div class="q-checklist">
+            <div class="q-check"><div class="q-check-icon">✓</div>Daily water quality testing</div>
+            <div class="q-check"><div class="q-check-icon">✓</div>Full health observation protocol</div>
+            <div class="q-check"><div class="q-check-icon">✓</div>Parasite & pathogen prevention</div>
+            <div class="q-check"><div class="q-check-icon">✓</div>Feeding behaviour confirmed</div>
+            <div class="q-check"><div class="q-check-icon">✓</div>Final health sign-off before listing</div>
+            <div class="q-check"><div class="q-check-icon">✓</div>Quarantine status shown on every product</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKING + LIVE ARRIVAL -->
+<section class="section-packing">
+  <div class="container">
+    <div class="packing-grid">
+      <div>
+        <div class="section-eyebrow" style="color: #E8816E;">The Shipping Standard</div>
+        <h2 class="section-title light">Packed by People<br>Who Actually Care.</h2>
+        <p class="section-sub light" style="margin-top: 20px;">We've shipped fish through brutal summers and freezing winters. The packing works because we've tested it, refined it, and never cheaped out on it.</p>
+        <div class="packing-steps">
+          <div class="pack-step">
+            <div class="pack-step-icon">🧊</div>
+            <div class="pack-step-title">Temperature Management</div>
+            <div class="pack-step-desc">Insulated box + heat or cold packs based on route conditions.</div>
+          </div>
+          <div class="pack-step">
+            <div class="pack-step-icon">💨</div>
+            <div class="pack-step-title">Pure Oxygen</div>
+            <div class="pack-step-desc">Not air — oxygen. Sealed and pressurised for the journey.</div>
+          </div>
+          <div class="pack-step">
+            <div class="pack-step-icon">💧</div>
+            <div class="pack-step-title">Double Bagged</div>
+            <div class="pack-step-desc">When conditions demand it, we double up. No compromises.</div>
+          </div>
+          <div class="pack-step">
+            <div class="pack-step-icon">✈️</div>
+            <div class="pack-step-title">Overnight Only</div>
+            <div class="pack-step-desc">Every live fish ships overnight. We don't do two-day on live animals.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="guarantee-box">
+          <div class="guarantee-label">Our Promise to You</div>
+          <div class="guarantee-headline">YOUR FISH ARRIVES ALIVE. THAT'S NOT A SLOGAN. IT'S A GUARANTEE.</div>
+          <p class="guarantee-body">If your fish doesn't arrive alive through any fault of our packing or logistics, we'll make it right — replacement, store credit, or refund. Read the full policy so you know exactly what's covered before you buy.</p>
+          <a href="#" class="guarantee-link">Read the Full Live Arrival Guarantee →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="section-new">
+  <div class="container">
+    <div class="section-header-row">
+      <div class="section-header">
+        <div class="section-eyebrow">Just Landed</div>
+        <h2 class="section-title">New Arrivals</h2>
+        <p class="section-sub">Fresh stock. Some of these go the same day. Check back often — or sign up to be first.</p>
+      </div>
+      <a href="#" class="view-all-link">All New Arrivals →</a>
+    </div>
+    <div class="new-arrivals-grid">
+      <a href="#" class="new-card">
+        <div class="new-card-img">🐠<div class="arrival-date">Arrived May 3</div></div>
+        <div class="new-card-body">
+          <div class="new-card-variety">Showa Sanshoku</div>
+          <div class="new-card-name">2024 Showa — Rising Pattern, Strong Sumi Plate</div>
+          <div class="new-card-desc">One of the best Showa we've had in a while. The sumi is developing exactly where you want it — shoulder and face, with a strong plate forming on the back.</div>
+          <div class="new-card-footer">
+            <div class="new-price">$389</div>
+            <div class="new-size-tag">9.5 in</div>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="new-card">
+        <div class="new-card-img nc2">🐡<div class="arrival-date">Arrived May 3</div></div>
+        <div class="new-card-body">
+          <div class="new-card-variety">Tancho Kohaku</div>
+          <div class="new-card-name">2024 Tancho — Centred Hi Crown — Excellent Body</div>
+          <div class="new-card-desc">Perfect circle. Dead centre. On a brilliant white body. If you know koi, you know how hard this is to find. This one is the real thing.</div>
+          <div class="new-card-footer">
+            <div class="new-price">$445</div>
+            <div class="new-size-tag">8 in</div>
+          </div>
+        </div>
+      </a>
+      <a href="#" class="new-card">
+        <div class="new-card-img nc3">🐟<div class="arrival-date">Arrived May 5</div></div>
+        <div class="new-card-body">
+          <div class="new-card-variety">Butterfly Koi</div>
+          <div class="new-card-name">Butterfly Kohaku — Long Fin — Deep Red Pattern</div>
+          <div class="new-card-desc">Flowing fins, saturated hi, and the kind of movement in the water that makes you stop and stare. This is what butterfly koi are supposed to look like.</div>
+          <div class="new-card-footer">
+            <div class="new-price">$199</div>
+            <div class="new-size-tag">7.5 in</div>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div style="text-align: center; margin-top: 48px;">
+      <a href="#" style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--black);padding:14px 32px;font-size:13px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;text-decoration:none;border-radius:4px;border:2px solid var(--black);transition:all 0.2s;">Get New Arrival Alerts →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRE-ORDER -->
+<section class="section-preorder">
+  <div class="container">
+    <div class="preorder-inner">
+      <div>
+        <div class="section-eyebrow" style="color: #E8816E;">Next Import Coming Soon</div>
+        <h2 class="section-title light">Something Good<br>Is Coming.</h2>
+        <p class="section-sub light" style="margin-top: 20px;">Our next shipment is confirmed. We're already curating the selection. Reserve your fish before it's even in the water — we'll hold it through quarantine.</p>
+        <div style="margin-top: 36px; display: flex; flex-direction: column; gap: 12px;">
+          <a href="#" class="btn-primary" style="align-self: flex-start;">Browse Pre-Order Options →</a>
+          <div style="font-size: 13px; color: rgba(255,255,255,0.3); margin-top: 4px; font-family: var(--font-mono);">ETA: Mid-June 2025</div>
+        </div>
+      </div>
+      <div class="preorder-preview">
+        <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 18px; font-family: var(--font-mono);">Pre-Order Slots</div>
+        <div class="preorder-fish-row">
+          <div class="preorder-fish-item">
+            <div class="preorder-fish-thumb">🐠</div>
+            <div>
+              <div class="preorder-fish-name">Dainichi Kohaku — 8–10 inch</div>
+              <div class="preorder-fish-eta">ETA: June 14 · Quarantine from June 22</div>
+            </div>
+            <div class="preorder-fish-status status-open">Open</div>
+          </div>
+          <div class="preorder-fish-item">
+            <div class="preorder-fish-thumb">🐟</div>
+            <div>
+              <div class="preorder-fish-name">Imported Sanke — 6–8 inch</div>
+              <div class="preorder-fish-eta">ETA: June 14 · Quarantine from June 22</div>
+            </div>
+            <div class="preorder-fish-status status-limited">3 Left</div>
+          </div>
+          <div class="preorder-fish-item">
+            <div class="preorder-fish-thumb">🐡</div>
+            <div>
+              <div class="preorder-fish-name">Jumbo Ogon — 12–14 inch</div>
+              <div class="preorder-fish-eta">ETA: June 14 · Quarantine from June 22</div>
+            </div>
+            <div class="preorder-fish-status status-full">Full</div>
+          </div>
+          <div class="preorder-fish-item" style="opacity:0.5;">
+            <div class="preorder-fish-thumb" style="font-size:16px;">?</div>
+            <div>
+              <div class="preorder-fish-name">Mystery Import — TBA</div>
+              <div class="preorder-fish-eta">Details revealed June 1</div>
+            </div>
+            <div class="preorder-fish-status" style="background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.06);font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:4px 10px;border-radius:3px;">Soon</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section-reviews">
+  <div class="container">
+    <div class="section-header" style="text-align: center; align-items: center; margin-bottom: 48px;">
+      <div class="section-eyebrow" style="justify-content: center;">Before & After You Buy</div>
+      <h2 class="section-title">Real Buyers. Real Ponds.</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I've bought koi from three different online sellers. Angry Panda is the only one where every fish arrived exactly as described, in perfect condition, and healthier than expected. The quarantine process is real — you can tell the difference."</p>
+        <div class="review-author">
+          <div class="review-avatar">MK</div>
+          <div>
+            <div class="review-name">Michael K.</div>
+            <div class="review-fish">Purchased: Kohaku + Sanke</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The Tancho I got is a showstopper. Perfect circle, centred perfectly, snow-white body. The description on the website was accurate and honest. No surprises, which is rare. These guys actually know what they're talking about."</p>
+        <div class="review-author">
+          <div class="review-avatar">SL</div>
+          <div>
+            <div class="review-name">Sandra L.</div>
+            <div class="review-fish">Purchased: Tancho Kohaku</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Not gonna lie — I was skeptical about buying live fish online. But Angry Panda changed that. The packing was serious, communication was great, and the fish settled into my pond within 24 hours. Already looking at my second order."</p>
+        <div class="review-author">
+          <div class="review-avatar">RT</div>
+          <div>
+            <div class="review-name">Ray T.</div>
+            <div class="review-fish">Purchased: Showa — 9.5 inch</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+      <a href="#" style="font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--red);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px;">Read All Reviews →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT TEASER -->
+<section class="section-about">
+  <div class="container">
+    <div class="about-inner">
+      <div>
+        <div class="section-eyebrow">The People Behind the Fish</div>
+        <h2 class="section-title">We Started This Because Good Enough Wasn't Good Enough.</h2>
+        <p class="about-body" style="margin-top: 24px;">Angry Panda Koi started from a simple frustration: too many sellers, not enough standards. Fish that weren't described honestly. Packing that was clearly an afterthought. Quarantine that was three days if you were lucky. <strong>We decided to do it differently.</strong> Hand-select every fish. Quarantine everything properly. Pack like our reputation depends on it — because it does. That's still the whole plan.</p>
+        <a href="#" class="btn-primary">Our Full Story →</a>
+      </div>
+      <div class="about-visual">
+        <div class="about-photo-placeholder">🐼</div>
+        <div class="about-badge">
+          <div class="about-badge-num">500+</div>
+          <div class="about-badge-label">Fish shipped & thriving</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL SIGNUP -->
+<section class="section-email">
+  <div class="container">
+    <div class="email-inner">
+      <div class="email-copy">
+        <h3>New Fish Drop Weekly. Be First.</h3>
+        <p>New arrivals. Pre-order previews. Care tips. No spam. Unsubscribe any time.</p>
+      </div>
+      <div class="email-form">
+        <input type="email" placeholder="your@email.com">
+        <button>Notify Me →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section-final-cta">
+  <div class="container">
+    <div class="final-cta-inner">
+      <h2 class="final-cta-headline">STOP BROWSING.<br>START BUILDING<br>YOUR POND.</h2>
+      <p class="final-cta-sub">Every fish on this site has been personally selected, quarantined, and cleared. Buy with confidence — or don't buy at all. We kah-yo.</p>
+      <div class="final-cta-btns">
+        <a href="#" class="btn-primary">Shop All Available Koi →</a>
+        <a href="#" class="btn-secondary">Browse by Variety</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <a href="#" class="footer-brand-logo">
+          <div class="panda-sm">🐼</div>
+          ANGRY PANDA KOI
+        </a>
+        <p class="footer-tagline">Premium koi. Proper quarantine. Packing that works. No shortcuts. No surprises.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" title="Instagram">📸</a>
+          <a href="#" class="social-btn" title="Facebook">📘</a>
+          <a href="#" class="social-btn" title="YouTube">▶️</a>
+          <a href="#" class="social-btn" title="TikTok">🎵</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Shop</div>
+        <ul>
+          <li><a href="#">All Koi</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">By Variety</a></li>
+          <li><a href="#">By Size</a></li>
+          <li><a href="#">Pre-Order</a></li>
+          <li><a href="#">Sold Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Trust & Info</div>
+        <ul>
+          <li><a href="#">Quarantine Process</a></li>
+          <li><a href="#">Live Arrival Guarantee</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Koi Care Guide</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Visit Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Legal</div>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Livestock Policy</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Angry Panda Koi. All rights reserved.</div>
+      <div class="footer-payments">
+        <div class="payment-tag">VISA</div>
+        <div class="payment-tag">MC</div>
+        <div class="payment-tag">AMEX</div>
+        <div class="payment-tag">PAYPAL</div>
+        <div class="payment-tag">AFTERPAY</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
